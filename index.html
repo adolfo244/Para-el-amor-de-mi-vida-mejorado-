@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para mi amor, siempre 🤍</title>
+    <style>
+        :root {
+            --bg-inicio: #ff007f; /* Rosa fuerte inicial */
+            --bg-carta: #fff5f7; /* Rosa muy pálido de fondo final */
+            --texto-principal: #d63384;
+            --letor-color: #fdf5e6;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            font-family: 'Georgia', serif; /* Fuente más elegante */
+            overflow: hidden;
+            background-color: var(--bg-inicio);
+            transition: background-color 1s ease;
+        }
+
+        /* --- Pantalla de Inicio (El Sobre) --- */
+        #pantalla-inicio {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            color: white;
+            text-align: center;
+            cursor: pointer;
+        }
+
+        .sobre {
+            font-size: 120px;
+            animation: latido 1.5s infinite;
+            user-select: none;
+        }
+
+        .indicacion {
+            font-size: 1.2rem;
+            margin-top: 20px;
+            background: rgba(255,255,255,0.2);
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-family: sans-serif;
+        }
+
+        /* --- La Carta (Contenedor Principal) --- */
+        #contenedor-carta {
+            display: none; /* Escondido al principio */
+            position: relative;
+            width: 90%;
+            max-width: 450px;
+            z-index: 10;
+            animation: aparecerCarta 1s ease forwards;
+        }
+
+        .carta {
+            background: var(--letor-color);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+            border: 8px solid #ffffff;
+            text-align: center;
+            position: relative;
+        }
+
+        /* Decoración de Girasol */
+        .girasol-deco {
+            font-size: 40px;
+            position: absolute;
+            top: -25px;
+            right: -25px;
+            background: white;
+            border-radius: 50%;
+            padding: 5px;
+            box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+        }
+
+        /* Tu Foto */
+        .foto-pareja {
+            width: 100%;
+            height: 250px;
+            background-color: #eee; /* Gris mientras carga */
+            border-radius: 15px;
+            object-fit: cover; /* Ajusta la foto sin deformar */
+            border: 5px solid white;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+
+        /* Tu Texto */
+        .texto-amor {
+            color: var(--texto-principal);
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin-bottom: 25px;
+            text-align: left;
+        }
+        
+        .texto-amor p { margin: 10px 0; }
+        .firma { text-align: center; font-weight: bold; font-size: 1.2rem; margin-top: 15px;}
+
+        /* Reloj */
+        #reloj {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: white;
+            background: var(--texto-principal);
+            padding: 15px;
+            border-radius: 10px;
+            font-family: sans-serif;
+        }
+
+        /* --- Lluvia de Corazones Blancos --- */
+        .corazon-blanco {
+            position: absolute;
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 20px;
+            pointer-events: none;
+            z-index: 1;
+            animation: caida linear infinite;
+        }
+
+        /* --- Animaciones --- */
+        @keyframes latido {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        @keyframes aparecerCarta {
+            from { opacity: 0; transform: translateY(50px) scale(0.9); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        @keyframes caida {
+            0% { transform: translateY(-10vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 1; }
+            100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="pantalla-inicio" onclick="abrirCarta()">
+        <div class="sobre">📩</div>
+        <div class="indicacion">Toca para abrir tu sorpresa, amor 🤍</div>
+    </div>
+
+    <div id="player"></div>
+
+    <div id="contenedor-carta">
+        <div class="carta">
+            <div class="girasol-deco">🌻</div>
+            
+            <img src="https://via.placeholder.com/400x250.png?text=Pon+aquí+tu+foto+🤍" alt="Nosotros" class="foto-pareja">
+
+            <div class="texto-amor">
+                <p>Mi vida, aunque la distancia nos separe físicamente, este contador me recuerda que cada segundo estamos más cerca.</p>
+                <p>Gracias por ser mi alegría, mi refugio y mi amor eterno.</p>
+                <p>Estas flores amarillas y corazones blancos son para ti, para que nunca olvides lo especial que eres.</p>
+                <p class="firma">— Te amo muchísimo —</p>
+            </div>
+            
+            <div id="reloj">Cargando nuestro tiempo...</div>
+        </div>
+    </div>
+
+    <script src="
